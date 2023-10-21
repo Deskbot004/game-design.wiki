@@ -4,7 +4,7 @@ Needed functions ("" - implies currently implemented name in Gamelogic)
 |---|---|---|
 |"Table"|CreateGamelogic();"SetWinner(string)";"ResolveSlot(int, string)";"ClearSlots()"|Scripts:"TablePlayer";"SlotsPlayer";"SlotsEnemy"
 |Player at Table(?)|"DrawCards(int)";||
-|Slot|"TurnCards()"; "GetCard()";"GetPosition()";||
+|Slot|"GetSlotsPlayer()";"GetSlotsEnemy()";"TurnCards()"; "GetCard()";"GetPosition()";||
 |Card|||
 
 # Creation
