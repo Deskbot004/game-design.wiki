@@ -2,9 +2,9 @@
 Needed functions ("" - implies currently implemented name in Gamelogic)
 |Object|Functions|Objects|
 |---|---|---|
-|"Table"|CreateGamelogic();"SetWinner(string)";|Scripts:"TablePlayer";"SlotsPlayer";"SlotsEnemy"
+|"Table"|CreateGamelogic();"SetWinner(string)";"ResolveSlot(int, string)"|Scripts:"TablePlayer";"SlotsPlayer";"SlotsEnemy"
 |Player at Table(?)|"DrawCards(int)";||
-|Slot|"GetCard()";"GetPosition()";"ResolveSlot(string)"||
+|Slot|"GetCard()";"GetPosition()";||
 |Card|||
 
 # Creation
@@ -14,6 +14,8 @@ Gamelogic calls **DrawCard(int)** for each player on gamestart and starts the tu
 # Loop
 **TurnStart()** calls **DrawCard()** for each player.
 -> waits until **ResolveTurn()** is called
+Resolve Turn checks correspoinding slots by **GetPosition()** and sends their cards for evaluation to **EvaluateCards(Card, Card)** with their played Cards gotten from the slots by calling **GetCard()**.
+**EvaluateCards()** compares the played Cards and deducts Lifepoints accordingly.
 
 At last lifepoints will be checked and either loop to start or **GameEnd(string)**.
 
