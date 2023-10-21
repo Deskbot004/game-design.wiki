@@ -2,13 +2,14 @@
 Needed functions ("" - implies currently implemented name in Gamelogic)
 |Object|Functions|Objects|
 |---|---|---|
-|Table|CreateGamelogic();"SetWinner(string)";|"TablePlayer";"SlotsPlayer";"SlotsEnemy"
-|Player at Table(?)|"DrawCard()";||
-|Slot at Table(?)|"GetCard()";||
+|"Table"|CreateGamelogic();"SetWinner(string)";|Scripts:"TablePlayer";"SlotsPlayer";"SlotsEnemy"
+|Player at Table(?)|"DrawCards(int)";||
+|Slot|"GetCard()";"GetPosition()";"ResolveSlot(string)"||
+|Card|||
 
 # Creation
 Table creates Gamelogic object and initilases with **init(Table)**.
-Gamelogic calls **DrawCard()** for each player on gamestart and starts the turn.
+Gamelogic calls **DrawCard(int)** for each player on gamestart and starts the turn.
 
 # Loop
 **TurnStart()** calls **DrawCard()** for each player.
