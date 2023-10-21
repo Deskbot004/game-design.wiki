@@ -16,6 +16,7 @@ Gamelogic calls **DrawCard(int)** for each player on gamestart and starts the tu
 -> waits until **ResolveTurn()** is called
 Resolve Turn checks correspoinding slots by **GetPosition()** and sends their cards for evaluation to **EvaluateCards(Card, Card)** with their played Cards gotten from the slots by calling **GetCard()**.
 **EvaluateCards()** compares the played Cards and deducts Lifepoints accordingly.
+Depending on which slot won **EvaluateSlots(int, string)** gets called with the _position and winner_ as parameters. This simply plays the winning animation depending on winner.
 
 At last lifepoints will be checked and either loop to start or **GameEnd(string)**.
 
