@@ -1,11 +1,11 @@
 # TLDR
 Needed functions ("" - implies currently implemented name in Gamelogic)
-|Object|Functions|Objects|
-|---|---|---|
-|"Table"|CreateGamelogic();"SetWinner(string)";"ResolveSlot(int, string)";"ClearSlots()"|Scripts:"TablePlayer";"SlotsPlayer";"SlotsEnemy"
-|Player at Table(?)|"DrawCards(int)";||
-|Slot|"GetSlotsPlayer()";"GetSlotsEnemy()";"TurnCards()"; "GetCard()";"GetPosition()";||
-|Card|||
+|Object|Functions|
+|---|---|
+|"Table"|CreateGamelogic();"SetWinner(string)";"ResolveSlot(int, string)";"ClearSlots()""GetSlotsPlayer()";"GetSlotsEnemy()";|
+|Player at Table(?)|"DrawCards(int)";|
+|Slot|"TurnCards()"; "GetCard()";"GetPosition()";|
+|Card||
 
 # Creation
 1. Table creates Gamelogic object and initilases with **init(Table)**.
