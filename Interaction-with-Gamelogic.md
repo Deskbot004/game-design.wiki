@@ -5,7 +5,7 @@ Needed functions ("" - implies currently implemented name in Gamelogic)
 |"Table"|CreateGamelogic();"SetWinner(string)";"ResolveSlot(int, string)";"ClearSlots()""GetSlotsPlayer()";"GetSlotsEnemy()";|
 |Player at Table(?)|"DrawCards(int)";|
 |"Slot"|"TurnCards()"; "GetCards()";"GetPosition()";|
-|Card|"GetSymbol()";|
+|Card|"GetSymbol()"; "GetFunctionsBR()"; "GetFunctionsAR()";|
 
 # Creation
 1. Table creates Gamelogic object and initilases with **init(Table)**.
@@ -25,6 +25,6 @@ Needed functions ("" - implies currently implemented name in Gamelogic)
 If after resolution **GameEnd(string)** is called the Winner either _string "enemy" or "user"_ is given to table via **SetWinner(string)**.
 
 # Cards
-I expect a GetSymbol() function, returning a String (WIP) containing the Symbol information and a GetFunctions() which returns an array containing the funtion pointers (?)
+I expect a GetSymbol() function, returning a String (WIP) containing the Symbol information and a GetFunctions() which returns an array containing the funtion pointers (?) differentiating between before Res and after Res.
 
 Additionally GetCards() called from slot should return a CardArray() with the "Normal" Card played on slot 0?
