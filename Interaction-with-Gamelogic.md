@@ -4,8 +4,8 @@ Needed functions ("" - implies currently implemented name in Gamelogic)
 |---|---|
 |"Table"|CreateGamelogic();"SetWinner(string)";"ResolveSlot(int, string)";"ClearSlots()""GetSlotsPlayer()";"GetSlotsEnemy()";|
 |Player at Table(?)|"DrawCards(int)";|
-|"Slot"|"TurnCards()"; "GetCard()";"GetPosition()";|
-|Card|"GetValue()";|
+|"Slot"|"TurnCards()"; "GetCards()";"GetPosition()";|
+|Card|"GetSymbol()";|
 
 # Creation
 1. Table creates Gamelogic object and initilases with **init(Table)**.
@@ -15,7 +15,7 @@ Needed functions ("" - implies currently implemented name in Gamelogic)
 1. **TurnStart()** calls **DrawCard()** for each player.
 2. -> waits until **ResolveTurn()** is called
 3. The Slots are extracted by differentiating with **GetSlotsPlayer()** and **GetSlotsEnemy()**
-4. **ResolveTurn()** first turns the cards with **TurnCards()** checks correspoinding slots by **GetPosition()** and sends their cards for evaluation to **EvaluateCards(Card, Card)** with their played Cards gotten from the slots by calling **GetCard()**.
+4. **ResolveTurn()** first turns the cards with **TurnCards()** checks correspoinding slots by **GetPosition()** and sends their cards for evaluation to **EvaluateCards(Card, Card)** with their played Cards gotten from the slots by calling **GetCards()**.
 5. **EvaluateCards()** compares the played Cards and deducts Lifepoints accordingly.
 6. Depending on which slot won **EvaluateSlots(int, string)** gets called with the _position and winner_ as parameters. This simply should play the winning animation depending on winner.
 7. After resolving all of the **ClearSlots()** empties the slots.
@@ -23,3 +23,8 @@ Needed functions ("" - implies currently implemented name in Gamelogic)
 
 # End
 If after resolution **GameEnd(string)** is called the Winner either _string "enemy" or "user"_ is given to table via **SetWinner(string)**.
+
+# Cards
+I expect a GetSymbol() function, returning a String (WIP) containing the Symbol information and a GetFunctions() which returns an array containing the funtion pointers (?)
+
+Additionally GetCards() called from slot should return a CardArray() with the "Normal" Card played on slot 0?
