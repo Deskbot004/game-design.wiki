@@ -28,3 +28,5 @@ If after resolution **GameEnd(string)** is called the Winner either _string "ene
 I expect a **GetSymbol()** function, returning a String (WIP) containing the Symbol information and a **GetFunctions()** which returns an array containing the funtion pointers (?) differentiating between before Res and after Res.
 
 Additionally **GetCards()** called from slot should return a **CardArray()** with the "Normal" Card played on slot 0?
+
+Symbols get interpreted as "scissors","stone","paper","lizard","spock"!
