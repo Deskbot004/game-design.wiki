@@ -25,6 +25,6 @@ Needed functions ("" - implies currently implemented name in Gamelogic)
 If after resolution **GameEnd(string)** is called the Winner either _string "enemy" or "user"_ is given to table via **SetWinner(string)**.
 
 # Cards
-I expect a GetSymbol() function, returning a String (WIP) containing the Symbol information and a GetFunctions() which returns an array containing the funtion pointers (?) differentiating between before Res and after Res.
+I expect a **GetSymbol()** function, returning a String (WIP) containing the Symbol information and a **GetFunctions()** which returns an array containing the funtion pointers (?) differentiating between before Res and after Res.
 
-Additionally GetCards() called from slot should return a CardArray() with the "Normal" Card played on slot 0?
+Additionally **GetCards()** called from slot should return a **CardArray()** with the "Normal" Card played on slot 0?
