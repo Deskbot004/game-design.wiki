@@ -5,7 +5,7 @@ Needed functions ("" - implies currently implemented name in Gamelogic)
 |"Table"|CreateGamelogic();"SetWinner(string)";"ResolveSlot(int, string)";"ClearSlots()""GetSlotsPlayer()";"GetSlotsEnemy()";|
 |Player at Table(?)|"DrawCards(int)";|
 |"Slot"|"TurnCards()"; "GetCards()";"GetPosition()";|
-|Card|"GetSymbol()"; "GetFunctionsBR()"; "GetFunctionsAR()";|
+|Card|"GetSymbol()"; "GetFunctionsBR()"; "GetFunctionsAR()";"isBasic()";|
 
 # Creation
 1. Table creates Gamelogic object and initilases with **init(Table)**.
