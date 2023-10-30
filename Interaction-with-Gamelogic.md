@@ -2,10 +2,12 @@
 Needed functions ("" - implies currently implemented name in Gamelogic)
 |Object|Functions|
 |---|---|
-|"Table"|CreateGamelogic();"SetWinner(string)";"ResolveSlot(int, string)";"ClearSlots()""GetSlotsPlayer()";"GetSlotsEnemy()";|
+|"Table"| ~~CreateGamelogic()~~ -> (*) ;"SetWinner(string)";"ResolveSlot(int, string)";"ClearSlots()"; ~~"GetSlotsPlayer()"~~ -> table.player.slots; ~~"GetSlotsEnemy()"~~ -> table.enemy.slots;|
 |Player at Table(?)|"DrawCards(int)";|
-|"Slot"|"TurnCards()"; "GetCards()";"GetPosition()";|
+|"Slot"|"TurnCards()"; "GetCards()"; ~~"GetPosition()"~~ -> slot.slotPosition;|
 |Card|"GetSymbol()"; "GetFunctionsBR()"; "GetFunctionsAR()";"isBasic()";|
+
+(*) I think Gamelogic should be in the scene from the start, so that we can mess with its Attributes from the Editor
 
 # Creation
 1. Table creates Gamelogic object and initilases with **init(Table)**.
