@@ -1,20 +1,20 @@
-The Drag&Drop System consists of three Components/Scripts: Draggable, Droppable and DefaultDroppable.
+The Drag&Drop System consists of two Components/Scripts: Draggable and Droppable.
 
 ## Draggable
-This is a standalone Script that can be attached to any Object with a 2D Collider (and a parent-object that implements Default Droppable, see below) in order to enable dragging.
+This is a standalone Script that can be attached to any Object with a 2D Collider in order to enable dragging.
 
 ### Process of Dropping a Draggable
-1. When the player lets go of a Draggable, the Script searches for a Droppable that overlaps with it
-    * _If at least one Droppable is found_: The first found Droppable is saved as destination Droppable ("newDroppable")
-    * _No Droppable Overlap_: The default Droppable becomes the destination Droppable
-2. Script compares newDroppable with the Droppable that the Draggable started in
-    * _If they are the same_: Nothing happens and the Draggable is restored to its starting position
-    * _Else_: The **OnDrop()** function of the newDroppable is called
-        * _If it's successful_: The **OnLeave()** function of the starting-Droppable is called
-        * _Else_: Nothing happens and the Draggable is restored to its starting position
+1. When the player lets go of a Draggable, the Script searches for all Droppables on the "Droppable" Layer that overlaps with it and sorts them by their Priority (lowest number to highest)
+2. It goes through each Droppable and calls it's OnDrop Function. When the first Drop was successfull it stops and sets the new currentDroppable.
+3. If no Drop was successfull it restores the old Position before the Draggable was picked up.
 
 ## Droppable
-This is an interface that must be implemented by an object with a 2D Collider into which you can drop a Draggable. It can't be a standalone Script, as every type of Droppable object does something else with the received Draggable. An Droppable Object needs to be on the "Droppable" layer, in order to be detectable by a Draggable. It also needs to be a child of its corresponding DefaultDroppable.
+This is an interface that must be implemented by an object with a 2D Collider into which you can drop a Draggable. It can't be a standalone Script, as every type of Droppable object does something else with the received Draggable.  
+**IMPORTANT**: An Droppable Object needs to be on the "Droppable" layer, in order to be detectable by a Draggable!
+
+### Properties
+* **bool DropActive**: When false, deactivates this Droppable
+* **int Priority**: Should the Draggable overlap multiple Droppables, the one with higher Priority is chosen. Do not directly assign ints, use the DroppablePriority Enum instead (See Droppable Script)
 
 ### Functions
 * **bool OnDrop(Draggable)**: Is called if the Draggable has not started on this object and is dropped into it.
@@ -22,8 +22,3 @@ This is an interface that must be implemented by an object with a 2D Collider in
   * Output: bool, whether this Droppable has successfully accepted the Dragable
 * **OnLeave(Draggable)**: Is called after a Draggable inside this object was successfully transfered to another Droppable Object
   * Input: The transfered Draggable
-
-## DefaultDroppable
-Also an interface that inherits from Droppable. It doesn't have it's own functions but is used to differentiate from a normal Droppable. If a Draggable exists in the scene, then (exactly*) one of the Draggable's parent-objects must implement this interface. It handles the case, that a Draggable is dropped over "void-space", meaning when there is no collision with a Droppable. This object should <u>not</u> be on the Droppable layer.
-
-*If there is more than one, then the first one that's found is used
