@@ -17,7 +17,7 @@ This is an interface that must be implemented by an object with a 2D Collider in
 * **int Priority**: Should the Draggable overlap multiple Droppables, the one with higher Priority is chosen. Do not directly assign ints, use the DroppablePriority Enum instead (See Droppable Script)
 
 ### Functions
-* **bool OnDrop(Draggable)**: Is called if the Draggable has not started on this object and is dropped into it.
+* **bool OnDrop(Draggable)**: Is called, if the Draggable has not started on this object and is dropped into it. You shouldn't call this manually! Instead use Draggable.DropInto(Droppable).
   * Input: Draggable Object that was let go above this Droppable
   * Output: bool, whether this Droppable has successfully accepted the Dragable
 * **OnLeave(Draggable)**: Is called after a Draggable inside this object was successfully transfered to another Droppable Object
