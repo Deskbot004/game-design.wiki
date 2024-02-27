@@ -1,6 +1,6 @@
 # TL;DR: How to animate something in game
 1. Select the type of Animation (T) you need from Scripts/Animation/SpecificAnimations. If the animation you need doesn't exist yet, tell me (-Julia) and I'll create one.
-2. Create an object of that animation (anim) by calling the static function AnimationHandler.CreateAnim<T>()
+2. Create an object of that animation (anim) by calling the static function AnimationHandler.CreateAnim\<T\>()
 3. Initialize it by calling anim.Init()
 4. (Optional) Change it's options by calling anim.Options(). Not all Animations have options.
 5. Hand the Animation back to the AnimationHandler by calling one of it's Queue Functions. In most cases you'll want to call AnimationHandler.QueueAnimation(anim) if it's an animation for the player or AnimationHandler.QueueAnimation(anim, AnimationQueueName.ENEMY), if it's an animation for the enemy. For more options, see AnimationHandler down below.
