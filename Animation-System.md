@@ -32,7 +32,7 @@ The AnimationHandler is a static class that manages all Animations and makes sur
 5. **QueueAnimationExclusively(anim)** - This is for syncing between queues. It places a Pause at the end of each offQueue, then waits for all of them to reach the pause. Then it plays the animation on the mainQueue. When the animation is finished it resumes all queues.
 
 ![image](https://github.com/Deskbot004/game-design/assets/116302265/78073f79-3a3c-459a-a9c2-0170f72d1fa0)
-__QueueAfterOffQueues was the old name of QueueAnimationExclusively__
+_QueueAfterOffQueues was the old name of QueueAnimationExclusively_
 
 Not yet implemented Queue options:  
 - CutInLine - Places the Animation on top of a queue
